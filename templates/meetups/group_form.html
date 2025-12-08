@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}{% if object %}Edit Group{% else %}Create Group{% endif %} | StudyBuddy{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h1 class="h5 mb-3">{% if object %}Edit Group{% else %}Create Group{% endif %}</h1>
+        <form method="post">
+          {% csrf_token %}
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">Title</label>
+              <input class="form-control" type="text" name="title" value="{{ object.title|default_if_none:'' }}" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Course</label>
+              <select class="form-select" name="course" required {% if not courses %}disabled{% endif %}>
+                {% for course in courses %}
+                  <option value="{{ course.pk }}" {% if object.course and object.course.pk == course.pk %}selected{% endif %}>{{ course.code }} — {{ course.title }}</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Section (optional)</label>
+              <select class="form-select" name="section">
+                <option value="">No section</option>
+                {% for section in sections %}
+                  <option value="{{ section.pk }}" {% if object.section and object.section.pk == section.pk %}selected{% endif %}>{{ section.course.code }} {{ section.section_number }} ({{ section.term }})</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Modality</label>
+              <select class="form-select" name="modality">
+                {% for value,label in object.MODALITY_CHOICES %}
+                  <option value="{{ value }}" {% if object.modality == value %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Starts at</label>
+              <input class="form-control" type="datetime-local" name="starts_at" value="{{ object.starts_at|date:'Y-m-d\\TH:i' }}">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Ends at</label>
+              <input class="form-control" type="datetime-local" name="ends_at" value="{{ object.ends_at|date:'Y-m-d\\TH:i' }}">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Location</label>
+              <input class="form-control" type="text" name="location" value="{{ object.location|default_if_none:'' }}">
+            </div>
+            <div class="col-md-3">
+              <label class="form-label">Capacity</label>
+              <input class="form-control" type="number" min="1" name="capacity" value="{{ object.capacity|default_if_none:8 }}">
+            </div>
+            <div class="col-md-3 d-flex align-items-end">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="is_public" id="is_public" {% if object.is_public %}checked{% endif %}>
+                <label class="form-check-label" for="is_public">Public</label>
+              </div>
+            </div>
+            <div class="col-12">
+              <label class="form-label">Description</label>
+              <textarea class="form-control" name="description" rows="3">{{ object.description|default_if_none:'' }}</textarea>
+            </div>
+          </div>
+          <div class="d-flex justify-content-between mt-3">
+            <a class="btn btn-outline-secondary" href="{% if object.pk %}{% url 'group_detail' object.pk %}{% else %}{% url 'group_list' %}{% endif %}">Cancel</a>
+            <button class="btn btn-primary" type="submit">Save</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

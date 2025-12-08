@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Edit Profile | StudyBuddy{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h1 class="h5 mb-3">Edit profile</h1>
+        <form method="post">
+          {% csrf_token %}
+          <div class="mb-3">
+            <label class="form-label">Display name</label>
+            <input class="form-control" type="text" name="display_name" value="{{ profile.display_name|default_if_none:'' }}">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Major</label>
+            <input class="form-control" type="text" name="major" value="{{ profile.major|default_if_none:'' }}">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Grad year</label>
+            <input class="form-control" type="number" name="grad_year" value="{{ profile.grad_year|default_if_none:'' }}">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Bio</label>
+            <textarea class="form-control" name="bio" rows="3">{{ profile.bio|default_if_none:'' }}</textarea>
+          </div>
+          <div class="d-flex justify-content-between">
+            <a class="btn btn-outline-secondary" href="{% url 'profile_detail' %}">Cancel</a>
+            <button class="btn btn-primary" type="submit">Save</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Logged out | StudyBuddy{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card shadow-sm">
+      <div class="card-body text-center">
+        <h1 class="h4 mb-3">You’ve been logged out</h1>
+        <p class="text-muted">Thanks for visiting StudyBuddy.</p>
+        <a class="btn btn-primary" href="{% url 'login' %}">Log in again</a>
+        <a class="btn btn-link" href="{% url 'home' %}">Back to home</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
